@@ -194,7 +194,7 @@ Proof.
         dependent destruction He. cbn. constructor; eauto.
         intros. inversion H1. ddestruction.
         apply H0 in H1. pclearbot. unfold id. right. eapply CIH.
-        red in x1. cbn in x1. inversion x1. ddestruction.
+        match goal with X : eqit_ _ _ _ _ _ _ _ |- _ => red in X; cbn in X; inversion X end. ddestruction.
         specialize (H0 tt a (rar _ _ _)).
         specialize (REL0 a). pclearbot.
         change (paco2 ?x ?y ?t ?u) with (eq_itree eq t u) in REL0.
@@ -482,7 +482,7 @@ Proof.
       unfold observe in x. cbn in x. unfold peel_vis in x.
       destruct (classicT (A = X0) ) eqn : Heq.
       * unfold eq_rect_r, eq_rect in x. subst. remember (eq_sym eq_refl) as He.
-        dependent destruction He. cbn in x0. discriminate.
+        dependent destruction He. match goal with X : RetF _ = _ |- _ => cbn in X end. discriminate.
       * discriminate.
   - destruct (observe b); destruct (observe t); cbn in x; dependent destruction x.
     + constructor; auto. eapply IHeqitF with (b := Ret r0); eauto.
